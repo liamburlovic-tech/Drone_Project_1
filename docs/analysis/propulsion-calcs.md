@@ -2,6 +2,32 @@
 
 Done Dec 17, 2026. Scripts: [`propulsion_calcs.py`](propulsion_calcs.py) and [`weight_sweep.py`](weight_sweep.py) (run with `python3`).
 
+> **Status: theoretical.** Every result below comes from estimated inputs, not measured parts. Treat them as predictions until the parts are weighed and the calcs are rerun with measured values.
+
+## Inputs: estimated vs measured
+
+| Input | Value used | Basis | Replace with |
+|---|---|---|---|
+| All-up weight | 1.68 kg | Estimate from the BOM mass budget | Weight of the assembled drone on a scale |
+| ESC mass at the arm tip | 15 g | Estimate; the 45A ESCs bought Dec 21 are likely heavier | Weigh one ESC |
+| Other arm-tip mass | Motor 63 g, mount 15 g, prop 13 g | Datasheet values and estimates | Weigh a motor, a printed mount and a prop |
+| Motor KV | 920 KV | Original Holybro pick; the motors bought are SunnySky 880 KV | 880 KV, version from the label |
+| Prop coefficients | CT 0.095 to 0.115, CP 0.040 to 0.050 | Typical values for this prop size | Maker's data or a thrust-stand test |
+| Motor and wiring resistance | 0.10 to 0.15 Ω | Estimate | Motor datasheet |
+| Carbon tube modulus | 70 to 110 GPa | Typical range for roll-wrapped tube | Supplier data or a bend test |
+| Arm clamp | Perfectly rigid | Assumption | FEA with the printed clamp modeled (#7) |
+
+## Which results depend on what
+
+| Result | Depends on | Status |
+|---|---|---|
+| Thrust-to-weight | All-up weight, KV, prop coefficients | Theoretical |
+| Hover throttle and hover current | All-up weight, KV, prop coefficients | Theoretical |
+| Hover time | All-up weight, prop coefficients, battery | Theoretical |
+| Hover rotor speed and blade pass frequency | All-up weight, KV, prop coefficients | Theoretical |
+| Arm first bending frequency | Arm-tip mass (ESC included), tube modulus, clamp | Theoretical; redo once the ESC is weighed |
+| Arm tip deflection | Max thrust, tube modulus | Theoretical, but does not depend on weight |
+
 ## Results at 1.68 kg all-up weight
 
 | Requirement | Estimate | Result |
