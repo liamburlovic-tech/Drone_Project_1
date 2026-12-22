@@ -1,6 +1,6 @@
 # Drone Requirements Specification — Phase 1 & 2
 **Project:** Custom-Frame ISR Quadcopter
-**Owner:** Liam | **Rev:** A | **Date:** 2026-11-17
+**Owner:** Liam | **Rev:** C | **Date:** 2026-11-25 (platform decision recorded: quad now, VTOL deferred)
 **Status:** Draft for review
 
 ---
@@ -16,6 +16,11 @@ Build an **unarmed ISR (intelligence, surveillance, reconnaissance) demonstrator
 
 **Out of scope:** GPS-denied navigation (that's Phase 3, deferred), beyond-visual-line-of-sight flight, and any payload release, weapon or effector of any kind.
 
+### 1.1 Platform decision (2026-11-25)
+Quadcopter chosen over a VTOL fixed-wing (quadplane) for Phases 1–2. Reasons: faster path to a flying, tracking demo; mature PX4 multirotor support; simpler Phase 2 follow control; small test field is enough.
+
+**VTOL is on the backburner** as a possible later conversion. Most Phase 1–2 hardware would carry over (Pixhawk 6C + GPS, ELRS link, Remote ID, Jetson + camera, batteries, charger; the 2216 motors and 30A ESCs could serve as lift motors). A conversion would add a sectioned printed or foam wing with carbon spar, tail, pusher motor and servos. Low-cost prep while building the quad: fly PX4 SITL's standard VTOL model and do wing-sizing hand calcs.
+
 ## 2. Constraints
 
 | ID | Constraint |
@@ -23,7 +28,7 @@ Build an **unarmed ISR (intelligence, surveillance, reconnaissance) demonstrator
 | C-1 | Total budget target: $500–1,000 (see the BOM for the real total and ways to cut it) |
 | C-2 | Companion computer: NVIDIA Jetson Orin Nano Super Developer Kit |
 | C-3 | Flight stack: PX4 Autopilot on a Pixhawk-standard flight controller |
-| C-4 | Printed parts must fit the Ender 3 V3 SE build volume (220 × 220 × 250 mm) and print in PLA or PETG (nozzle max 260 °C) |
+| C-4 | Printed parts must fit the Bambu Lab A1 build volume (256 × 256 × 256 mm) and print in PLA, PETG or TPU (hot end max 300 °C) |
 | C-5 | Use existing open-source stacks (PX4, MAVSDK/ROS 2, Ultralytics YOLO) and keep custom code small |
 | C-6 | All flights follow FAA rules (Section 4.8) |
 
@@ -39,7 +44,7 @@ Build an **unarmed ISR (intelligence, surveillance, reconnaissance) demonstrator
 |---|---|---|---|
 | AF-1 | Motor-to-motor diagonal of 450–500 mm, sized for 10-inch props | A proven size class for a 1.5–2 kg quad carrying a Jetson | I |
 | AF-2 | Frame = printed center hub and mounts + carbon-fiber tube arms (16 mm OD) | Arms are cheap to replace after crashes; printed hub shows design work | I |
-| AF-3 | Every printed part fits within 220 × 220 × 250 mm | Printer limit (C-4) | I |
+| AF-3 | Every printed part fits within 256 × 256 × 256 mm | Printer limit (C-4) | I |
 | AF-4 | All-up weight (AUW) ≤ 2.0 kg with battery and Jetson | Keeps thrust-to-weight and flight time in spec | T (scale) |
 | AF-5 | Arm-tip deflection ≤ 2 mm at max motor thrust | Stiff arms give clean control and IMU data | A (FEA) |
 | AF-6 | First arm bending natural frequency ≥ 20% away from the hover rotor frequency (~130–150 Hz, to be confirmed) | Avoids resonance that corrupts the IMU | A (FEA modal) + T (flight log FFT) |
